@@ -253,6 +253,23 @@ html, body {
   transition: all 0.15s ease;
 }
 #opt-handles .color-tile { background: transparent; font: inherit; }
+#opt-handles .color-tile,
+#opt-bag-color[data-prime] .color-tile {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+#opt-handles .color-tile-name,
+#opt-bag-color[data-prime] .color-tile-name {
+  height: 2.4em;
+}
+#opt-handles [data-id="ash_brown"] .color-tile-name,
+#opt-bag-color[data-prime] [data-id="ash_brown"] .color-tile-name {
+  font-size: 9px;
+  line-height: 13.2px;
+  height: 26.4px;
+}
+
 .color-tile:active { transform: scale(0.95); }
 .color-tile.active {
   border-color: var(--pink-strong);

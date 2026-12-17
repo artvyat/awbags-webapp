@@ -150,6 +150,7 @@ function renderHandles() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'color-tile';
+    button.dataset.id = handle.id;
     const selected = handle.id === state.handleColor;
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
@@ -331,6 +332,12 @@ function renderCatalog() {
 // ===== Открытие конструктора для конкретного товара =====
 function openConstructor(item) {
   state.item = item;
+  if (item.materials?.some(material => material.handles?.length)) {
+    for (const image of [el.previewHandles, el.preview2]) {
+      delete image.dataset.primePreview;
+      image.removeAttribute('src');
+    }
+  }
 
   if (Array.isArray(item.sizes) && item.sizes.length) {
     state.size = (item.sizes.find(s => s.default) || item.sizes[0]).id;
@@ -505,6 +512,7 @@ function selectZone(id) {
 // ===== Цвета корпуса — из текущего материала =====
 function renderBagColors() {
   el.optBagColor.innerHTML = '';
+  el.optBagColor.toggleAttribute('data-prime', currentHandles().length > 0);
   const colors = currentColors();
   colors.forEach(c => {
     const tile = document.createElement('div');
@@ -596,7 +604,8 @@ function primePreview(body, handles) {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(base, 0, 0);
       ctx.drawImage(layer, 0, 0);
-      return canvas.toDataURL('image/webp', 0.92);
+      const src = canvas.toDataURL('image/webp', 0.92);
+      return load(src).then(() => src);
     }).catch(error => {
       primePreviews.delete(key);
       throw error;
@@ -606,15 +615,17 @@ function primePreview(body, handles) {
   return primePreviews.get(key);
 }
 
-function updateHandlePreview(img, body, view, fallback, context) {
+function updateHandlePreview(img, body, view, context) {
   const layer = `images/prime/${state.handleColor}_handles_${view}.webp`;
   const key = body + '|' + layer;
   if (img.dataset.primePreview !== key) {
     img.dataset.primePreview = key;
-    img.src = fallback;
     primePreview(body, layer).then(src => {
       if (img.dataset.primePreview === key) img.src = src;
-    }).catch(error => console.warn('Не удалось загрузить превью ручек', error));
+    }).catch(error => {
+      if (img.dataset.primePreview === key) delete img.dataset.primePreview;
+      console.warn('Не удалось загрузить превью ручек', error);
+    });
   }
   window.AWBagsImageLayout?.apply(img, img.closest('.preview-frame'), context);
 }
@@ -652,11 +663,15 @@ function updatePreview() {
     });
   }
   if (hasHandles && state.step === 3) {
-    updateHandlePreview(el.previewHandles, `images/prime/${state.bagColor}_bag.webp`, 'front', bagSrc,
+    // The catalog preview already shows this combination when the handles match the body.
+    if (!el.previewHandles.hasAttribute('src') && state.handleColor === state.bagColor) {
+      el.previewHandles.src = bagSrc;
+    }
+    updateHandlePreview(el.previewHandles, `images/prime/${state.bagColor}_bag.webp`, 'front',
       { ...imageContext, stage: 'bag' });
   }
-  if (hasHandles && state.step === 2) {
-    updateHandlePreview(el.preview2, src, frame === 'inside' ? 'inside' : 'front', src,
+  if (hasHandles && (state.step === 2 || state.step === 3)) {
+    updateHandlePreview(el.preview2, src, frame === 'inside' ? 'inside' : 'front',
       { ...imageContext, stage: 'embroidery', zone: frame });
   } else if (!hasHandles && el.preview2 && el.preview2.closest('.preview-frame')) {
     window.AWBagsImageLayout?.apply(el.preview2, el.preview2.closest('.preview-frame'), {
