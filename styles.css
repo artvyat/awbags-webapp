@@ -252,6 +252,7 @@ html, body {
   text-align: center;
   transition: all 0.15s ease;
 }
+#opt-handles .color-tile { background: transparent; font: inherit; }
 .color-tile:active { transform: scale(0.95); }
 .color-tile.active {
   border-color: var(--pink-strong);

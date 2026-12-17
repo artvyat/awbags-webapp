@@ -940,6 +940,70 @@
         "y": 0,
         "rotation": 0
       }
+    },
+    {
+      "model": "prime_bag",
+      "stage": "embroidery",
+      "zone": "outside_s",
+      "placement": {
+        "scale": 1.12,
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "model": "prime_bag",
+      "stage": "catalog",
+      "placement": {
+        "scale": 1.15,
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "model": "prime_bag",
+      "stage": "bag",
+      "placement": {
+        "scale": 1.15,
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "model": "prime_bag",
+      "stage": "embroidery",
+      "zone": "outside_m",
+      "placement": {
+        "scale": 1.12,
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "model": "prime_bag",
+      "stage": "embroidery",
+      "zone": "outside_l",
+      "placement": {
+        "scale": 1.09,
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
+    },
+    {
+      "model": "prime_bag",
+      "stage": "embroidery",
+      "zone": "inside",
+      "placement": {
+        "scale": 1.12,
+        "x": 0,
+        "y": 0,
+        "rotation": 0
+      }
     }
   ]
 }

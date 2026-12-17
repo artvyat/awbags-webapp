@@ -10,6 +10,7 @@ const state = {
   item: null,          // текущий выбранный товар из каталога (объект целиком)
   size: null,          // id размера (sizes[]), null если размеров нет
   material: null,      // id выбранного материала внутри item.materials
+  handleColor: null,
   bagColor: null,      // id выбранного цвета внутри material.colors
   zone: null,          // id выбранной зоны (из material.zones)
   font: 'cursive',
@@ -56,6 +57,9 @@ const el = {
   step0: document.getElementById('step-0'),
   step1: document.getElementById('step-1'),
   step2: document.getElementById('step-2'),
+  stepHandles: document.getElementById('step-handles'),
+  optHandles: document.getElementById('opt-handles'),
+  previewHandles: document.getElementById('preview-handles'),
   categoryTabs: document.getElementById('category-tabs'),
   catalogGrid: document.getElementById('catalog-grid'),
   preview: document.getElementById('preview-img'),
@@ -129,6 +133,39 @@ function currentColors() {
 function currentColor() {
   const colors = currentColors();
   return colors.find(c => c.id === state.bagColor) || colors[0] || null;
+}
+
+function currentHandles() {
+  return currentMaterial()?.handles || [];
+}
+
+function selectDefaultHandles() {
+  const handles = currentHandles();
+  state.handleColor = handles.find(h => h.id === state.bagColor)?.id || handles[0]?.id || null;
+}
+
+function renderHandles() {
+  el.optHandles.replaceChildren();
+  for (const handle of currentHandles()) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'color-tile';
+    const selected = handle.id === state.handleColor;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+    button.innerHTML = `<img src="${handle.image}" alt="" loading="lazy">
+      <div class="color-tile-name">${handle.name}</div>`;
+    button.addEventListener('click', () => {
+      state.handleColor = handle.id;
+      for (const tile of el.optHandles.children) {
+        const active = tile === button;
+        tile.classList.toggle('active', active);
+        tile.setAttribute('aria-pressed', String(active));
+      }
+      updatePreview();
+    });
+    el.optHandles.appendChild(button);
+  }
 }
 
 
@@ -275,7 +312,7 @@ function renderCatalog() {
       </div>
       <h3 class="catalog-name">${item.title}</h3>
       ${item.subtitle ? `<p class="catalog-subtitle">${item.subtitle}</p>` : ''}
-      <p class="catalog-price">${item.price}</p>
+      ${item.price ? `<p class="catalog-price">${item.price}</p>` : ''}
       <button class="catalog-btn">Собрать сумку</button>
     `;
     card.querySelector('.catalog-btn').addEventListener('click', () => {
@@ -307,6 +344,7 @@ function openConstructor(item) {
   const colors = currentColors();
   state.bagColor = colors.length ? colors[0].id : null;
 
+  selectDefaultHandles();
   state.zone = defaultZoneId();
 
   renderSizes();
@@ -345,6 +383,7 @@ function selectSize(id) {
   state.material = mats.length ? mats[0].id : null;
   const colors = currentColors();
   state.bagColor = colors.length ? colors[0].id : null;
+  selectDefaultHandles();
   state.zone = defaultZoneId();
   renderSizes(); renderMaterials(); renderBagColors(); renderZones();
   updatePreview(); preloadZonePreviews();
@@ -380,6 +419,7 @@ function selectMaterial(id) {
   const colors = currentColors();
   const keep = colors.find(c => c.id === state.bagColor);
   state.bagColor = keep ? keep.id : (colors[0]?.id || null);
+  selectDefaultHandles();
 
   // переключаем active у чипов без полной пересборки
   el.optMaterial.querySelectorAll('.chip').forEach(ch =>
@@ -478,6 +518,7 @@ function renderBagColors() {
     tile.addEventListener('click', () => {
       if (state.bagColor === c.id) return;  // уже выбран — ничего не делаем
       state.bagColor = c.id;
+      selectDefaultHandles();
 
       // только переключаем active, БЕЗ пересборки сетки:
       el.optBagColor.querySelectorAll('.color-tile').forEach(t =>
@@ -536,8 +577,52 @@ function renderThreadColors() {
 
 
 // ===== Превью (оба окна: шаг 1 и шаг 2) =====
+// Combine the photographed layers before handing the image to the layout engine.
+const primePreviews = new Map();
+
+function primePreview(body, handles) {
+  const key = body + '|' + handles;
+  if (!primePreviews.has(key)) {
+    if (primePreviews.size >= 18) primePreviews.delete(primePreviews.keys().next().value);
+    const load = src => {
+      const image = new Image();
+      image.src = src;
+      return image.decode().then(() => image);
+    };
+    const combined = Promise.all([load(body), load(handles)]).then(([base, layer]) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = base.naturalWidth;
+      canvas.height = base.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(base, 0, 0);
+      ctx.drawImage(layer, 0, 0);
+      return canvas.toDataURL('image/webp', 0.92);
+    }).catch(error => {
+      primePreviews.delete(key);
+      throw error;
+    });
+    primePreviews.set(key, combined);
+  }
+  return primePreviews.get(key);
+}
+
+function updateHandlePreview(img, body, view, fallback, context) {
+  const layer = `images/prime/${state.handleColor}_handles_${view}.webp`;
+  const key = body + '|' + layer;
+  if (img.dataset.primePreview !== key) {
+    img.dataset.primePreview = key;
+    img.src = fallback;
+    primePreview(body, layer).then(src => {
+      if (img.dataset.primePreview === key) img.src = src;
+    }).catch(error => console.warn('Не удалось загрузить превью ручек', error));
+  }
+  window.AWBagsImageLayout?.apply(img, img.closest('.preview-frame'), context);
+}
+
 function updatePreview() {
-  const src = previewSrcForZone(state.zone);
+  const hasHandles = currentHandles().length > 0;
+  const frame = hasHandles ? frameZoneId() || state.zone : state.zone;
+  const src = previewSrcForZone(frame);
   if (!src) return;
   // Отдельный общий ракурс на шаге выбора сумки включается только явно.
   const color = currentColor();
@@ -545,16 +630,20 @@ function updatePreview() {
     ? (color?.preview_image || src)
     : src;
   if (el.preview  && el.preview.getAttribute('src')  !== bagSrc) el.preview.src  = bagSrc;
-  if (el.preview2 && el.preview2.getAttribute('src') !== src) el.preview2.src = src;
+  if (!hasHandles) {
+    delete el.preview2.dataset.primePreview;
+    if (el.preview2.getAttribute('src') !== src) el.preview2.src = src;
+  }
   const _z = state.zone || '';
   const _m = state.material || '';
   el.preview  && el.preview.closest('.preview-frame')  && (el.preview.closest('.preview-frame').setAttribute('data-zone', _z), el.preview.closest('.preview-frame').setAttribute('data-material', _m));
   el.preview2 && el.preview2.closest('.preview-frame') && (el.preview2.closest('.preview-frame').setAttribute('data-zone', _z), el.preview2.closest('.preview-frame').setAttribute('data-material', _m));
-  // Цвет намеренно не передаётся: правила общие для всех цветов модели.
+  // Цвет передаётся для Прайм, где основа и ручки выбираются отдельно.
   const imageContext = {
     model: state.item.id,
     size: state.size,
     material: state.material,
+    ...(hasHandles ? { color: state.bagColor } : {}),
   };
   if (el.preview && el.preview.closest('.preview-frame')) {
     window.AWBagsImageLayout?.apply(el.preview, el.preview.closest('.preview-frame'), {
@@ -562,7 +651,14 @@ function updatePreview() {
       stage: 'bag',
     });
   }
-  if (el.preview2 && el.preview2.closest('.preview-frame')) {
+  if (hasHandles && state.step === 3) {
+    updateHandlePreview(el.previewHandles, `images/prime/${state.bagColor}_bag.webp`, 'front', bagSrc,
+      { ...imageContext, stage: 'bag' });
+  }
+  if (hasHandles && state.step === 2) {
+    updateHandlePreview(el.preview2, src, frame === 'inside' ? 'inside' : 'front', src,
+      { ...imageContext, stage: 'embroidery', zone: frame });
+  } else if (!hasHandles && el.preview2 && el.preview2.closest('.preview-frame')) {
     window.AWBagsImageLayout?.apply(el.preview2, el.preview2.closest('.preview-frame'), {
       ...imageContext,
       stage: 'embroidery',
@@ -614,15 +710,19 @@ function showStep(n) {
   el.step0.classList.toggle('hidden', n !== 0);
   el.step1.classList.toggle('hidden', n !== 1);
   el.step2.classList.toggle('hidden', n !== 2);
+  el.stepHandles.classList.toggle('hidden', n !== 3);
 
   if (el.navbar) {
     el.navbar.classList.toggle('hidden', n === 0);
   }
 
-  if (n === 2) updatePreview();   // синхронизируем второе окно
+  if (n === 3) renderHandles();
+  if (n === 2 || n === 3) updatePreview();
 
   if (n > 0) {
-    if (el.progress) el.progress.textContent = `${n} / 2`;
+    const hasHandles = currentHandles().length > 0;
+    const ordinal = n === 3 ? 2 : n === 2 && hasHandles ? 3 : n;
+    if (el.progress) el.progress.textContent = `${ordinal} / ${hasHandles ? 3 : 2}`;
     if (el.next) el.next.textContent = n === 2 ? 'Готово ✓' : 'Далее →';
   }
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -646,7 +746,15 @@ function validateText(text) {
 // Ввод обрабатывает zlBind() (обрезка по лимитам + счётчик + подсказка).
 // Здесь только синхронизируем state и прячем старую подсказку.
 if (el.text) {
-  el.text.addEventListener('input', () => { state.text = el.text.value; });
+  el.text.addEventListener('input', () => {
+    state.text = el.text.value;
+    if (currentHandles().length && state.step === 2) {
+      queueMicrotask(() => {
+        state.text = el.text.value;
+        updatePreview();
+      });
+    }
+  });
 }
 if (el.hint) { el.hint.textContent = ''; el.hint.style.display = 'none'; }
 /* /ZL-DELEGATE */
@@ -662,6 +770,9 @@ function computeVariantId() {
   // AWBAGS-FRAMES-V1: у зоны бывает несколько рамок (нашивка разного размера).
   // Клиент видит одну зону, конкретная рамка выбирается по числу строк текста.
   const zoneId = frameZoneId() || state.zone;
+  if (currentHandles().length) {
+    return state.handleColor && zoneId ? `prime__${color.id}__${state.handleColor}__${zoneId}` : null;
+  }
   const suffix = mat.zone_suffix && zoneId ? mat.zone_suffix[zoneId] : null;
   if (mat.variant_prefix && suffix) {
     return `${mat.variant_prefix}_${color.id}_${suffix}`;
@@ -728,8 +839,8 @@ el.next.addEventListener('click', () => {
     el.text.blur();
     return;
   }
-  if (state.step === 1) {
-    showStep(2);
+  if (state.step === 1 || state.step === 3) {
+    showStep(state.step === 1 && currentHandles().length ? 3 : 2);
     return;
   }
   if (state.step === 2) {
@@ -745,7 +856,8 @@ el.next.addEventListener('click', () => {
 });
 
 el.back.addEventListener('click', () => {
-  if (state.step === 2) showStep(1);
+  if (state.step === 2) showStep(currentHandles().length ? 3 : 1);
+  else if (state.step === 3) showStep(1);
   else if (state.step === 1) showStep(0);
 });
 

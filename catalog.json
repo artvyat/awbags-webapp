@@ -7941,6 +7941,679 @@
           ]
         }
       ]
+    },
+    {
+      "id": "prime_bag",
+      "title": "Прайм бэг",
+      "categories": [
+        "everyday"
+      ],
+      "image": "images/prime/gray_preview.webp",
+      "separate_step_preview": true,
+      "materials": [
+        {
+          "id": "smooth_suede",
+          "name": "Гладкая замша",
+          "bag_id": "prime_bag_smooth_suede",
+          "handles": [
+            {
+              "id": "beige",
+              "name": "Бежевая",
+              "image": "images/fabric/suede/beige.jpg"
+            },
+            {
+              "id": "graphite",
+              "name": "Графит",
+              "image": "images/fabric/suede/graphite.jpg"
+            },
+            {
+              "id": "cappuccino",
+              "name": "Капучино",
+              "image": "images/fabric/suede/cappuccino.jpg"
+            },
+            {
+              "id": "brown",
+              "name": "Коричневая",
+              "image": "images/fabric/suede/brown.jpg"
+            },
+            {
+              "id": "red",
+              "name": "Красная",
+              "image": "images/style/standard/red.jpg"
+            },
+            {
+              "id": "lavender",
+              "name": "Лавандовая",
+              "image": "images/fabric/suede/lavender.jpg"
+            },
+            {
+              "id": "lemon",
+              "name": "Лимонная",
+              "image": "images/fabric/suede/lemon.jpg"
+            },
+            {
+              "id": "raspberry",
+              "name": "Малиновая",
+              "image": "images/fabric/suede/raspberry.jpg"
+            },
+            {
+              "id": "light_blue",
+              "name": "Небесно-голубая",
+              "image": "images/fabric/suede/light_blue.jpg"
+            },
+            {
+              "id": "ochre",
+              "name": "Охра",
+              "image": "images/prime/ochre_swatch.webp"
+            },
+            {
+              "id": "sand",
+              "name": "Песочная",
+              "image": "images/fabric/suede/sand.jpg"
+            },
+            {
+              "id": "powder",
+              "name": "Пудровая",
+              "image": "images/fabric/suede/powder.jpg"
+            },
+            {
+              "id": "pink",
+              "name": "Розовая",
+              "image": "images/fabric/suede/pink.jpg"
+            },
+            {
+              "id": "gray",
+              "name": "Серая",
+              "image": "images/fabric/suede/gray.jpg"
+            },
+            {
+              "id": "blue",
+              "name": "Синяя",
+              "image": "images/fabric/suede/blue.jpg"
+            },
+            {
+              "id": "terracotta",
+              "name": "Терракотовая",
+              "image": "images/fabric/jeans/terrakota.jpg"
+            },
+            {
+              "id": "khaki",
+              "name": "Хаки",
+              "image": "images/fabric/suede/khaki.jpg"
+            },
+            {
+              "id": "black",
+              "name": "Чёрная",
+              "image": "images/fabric/suede/black.jpg"
+            },
+            {
+              "id": "garnet",
+              "name": "Гранатовая",
+              "image": "images/prime/garnet_swatch.webp"
+            },
+            {
+              "id": "pearl",
+              "name": "Жемчужная",
+              "image": "images/prime/pearl_swatch.webp"
+            },
+            {
+              "id": "emerald",
+              "name": "Изумрудная",
+              "image": "images/prime/emerald_swatch.webp"
+            },
+            {
+              "id": "ash_brown",
+              "name": "Пепельно-коричневая",
+              "image": "images/prime/ash_brown_swatch.webp"
+            },
+            {
+              "id": "platinum",
+              "name": "Платиновая",
+              "image": "images/prime/platinum_swatch.webp"
+            },
+            {
+              "id": "pistachio",
+              "name": "Фисташковая",
+              "image": "images/fabric/suede/pistachio.jpg"
+            },
+            {
+              "id": "chocolate",
+              "name": "Шоколадная",
+              "image": "images/fabric/jeans/chocolate.jpg"
+            }
+          ],
+          "zones": [
+            {
+              "id": "outside_s",
+              "name": "Спереди",
+              "default": true,
+              "order": 1,
+              "frames": [
+                {
+                  "id": "outside_s",
+                  "max_lines": 1
+                },
+                {
+                  "id": "outside_m",
+                  "max_lines": 2
+                },
+                {
+                  "id": "outside_l",
+                  "max_lines": 3
+                }
+              ],
+              "limits": {
+                "normal": {
+                  "max_chars_per_line": 13,
+                  "max_lines": 3
+                },
+                "caps": {
+                  "max_chars_per_line": 9,
+                  "max_lines": 3
+                }
+              }
+            },
+            {
+              "id": "inside",
+              "name": "На обтачке",
+              "order": 2,
+              "limits": {
+                "normal": {
+                  "max_chars_per_line": 22,
+                  "max_lines": 5
+                },
+                "caps": {
+                  "max_chars_per_line": 15,
+                  "max_lines": 4
+                }
+              }
+            }
+          ],
+          "colors": [
+            {
+              "id": "beige",
+              "name": "Бежевая",
+              "image": "images/fabric/suede/beige.jpg",
+              "preview_image": "images/prime/beige_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/beige_outside_s.webp",
+                "outside_m": "images/prime/beige_outside_m.webp",
+                "outside_l": "images/prime/beige_outside_l.webp",
+                "inside": "images/prime/beige_inside.webp"
+              }
+            },
+            {
+              "id": "graphite",
+              "name": "Графит",
+              "image": "images/fabric/suede/graphite.jpg",
+              "preview_image": "images/prime/graphite_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/graphite_outside_s.webp",
+                "outside_m": "images/prime/graphite_outside_m.webp",
+                "outside_l": "images/prime/graphite_outside_l.webp",
+                "inside": "images/prime/graphite_inside.webp"
+              }
+            },
+            {
+              "id": "cappuccino",
+              "name": "Капучино",
+              "image": "images/fabric/suede/cappuccino.jpg",
+              "preview_image": "images/prime/cappuccino_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/cappuccino_outside_s.webp",
+                "outside_m": "images/prime/cappuccino_outside_m.webp",
+                "outside_l": "images/prime/cappuccino_outside_l.webp",
+                "inside": "images/prime/cappuccino_inside.webp"
+              }
+            },
+            {
+              "id": "brown",
+              "name": "Коричневая",
+              "image": "images/fabric/suede/brown.jpg",
+              "preview_image": "images/prime/brown_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/brown_outside_s.webp",
+                "outside_m": "images/prime/brown_outside_m.webp",
+                "outside_l": "images/prime/brown_outside_l.webp",
+                "inside": "images/prime/brown_inside.webp"
+              }
+            },
+            {
+              "id": "red",
+              "name": "Красная",
+              "image": "images/style/standard/red.jpg",
+              "preview_image": "images/prime/red_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/red_outside_s.webp",
+                "outside_m": "images/prime/red_outside_m.webp",
+                "outside_l": "images/prime/red_outside_l.webp",
+                "inside": "images/prime/red_inside.webp"
+              }
+            },
+            {
+              "id": "lavender",
+              "name": "Лавандовая",
+              "image": "images/fabric/suede/lavender.jpg",
+              "preview_image": "images/prime/lavender_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/lavender_outside_s.webp",
+                "outside_m": "images/prime/lavender_outside_m.webp",
+                "outside_l": "images/prime/lavender_outside_l.webp",
+                "inside": "images/prime/lavender_inside.webp"
+              }
+            },
+            {
+              "id": "lemon",
+              "name": "Лимонная",
+              "image": "images/fabric/suede/lemon.jpg",
+              "preview_image": "images/prime/lemon_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/lemon_outside_s.webp",
+                "outside_m": "images/prime/lemon_outside_m.webp",
+                "outside_l": "images/prime/lemon_outside_l.webp",
+                "inside": "images/prime/lemon_inside.webp"
+              }
+            },
+            {
+              "id": "raspberry",
+              "name": "Малиновая",
+              "image": "images/fabric/suede/raspberry.jpg",
+              "preview_image": "images/prime/raspberry_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/raspberry_outside_s.webp",
+                "outside_m": "images/prime/raspberry_outside_m.webp",
+                "outside_l": "images/prime/raspberry_outside_l.webp",
+                "inside": "images/prime/raspberry_inside.webp"
+              }
+            },
+            {
+              "id": "light_blue",
+              "name": "Небесно-голубая",
+              "image": "images/fabric/suede/light_blue.jpg",
+              "preview_image": "images/prime/light_blue_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/light_blue_outside_s.webp",
+                "outside_m": "images/prime/light_blue_outside_m.webp",
+                "outside_l": "images/prime/light_blue_outside_l.webp",
+                "inside": "images/prime/light_blue_inside.webp"
+              }
+            },
+            {
+              "id": "ochre",
+              "name": "Охра",
+              "image": "images/prime/ochre_swatch.webp",
+              "preview_image": "images/prime/ochre_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/ochre_outside_s.webp",
+                "outside_m": "images/prime/ochre_outside_m.webp",
+                "outside_l": "images/prime/ochre_outside_l.webp",
+                "inside": "images/prime/ochre_inside.webp"
+              }
+            },
+            {
+              "id": "sand",
+              "name": "Песочная",
+              "image": "images/fabric/suede/sand.jpg",
+              "preview_image": "images/prime/sand_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/sand_outside_s.webp",
+                "outside_m": "images/prime/sand_outside_m.webp",
+                "outside_l": "images/prime/sand_outside_l.webp",
+                "inside": "images/prime/sand_inside.webp"
+              }
+            },
+            {
+              "id": "powder",
+              "name": "Пудровая",
+              "image": "images/fabric/suede/powder.jpg",
+              "preview_image": "images/prime/powder_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/powder_outside_s.webp",
+                "outside_m": "images/prime/powder_outside_m.webp",
+                "outside_l": "images/prime/powder_outside_l.webp",
+                "inside": "images/prime/powder_inside.webp"
+              }
+            },
+            {
+              "id": "pink",
+              "name": "Розовая",
+              "image": "images/fabric/suede/pink.jpg",
+              "preview_image": "images/prime/pink_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/pink_outside_s.webp",
+                "outside_m": "images/prime/pink_outside_m.webp",
+                "outside_l": "images/prime/pink_outside_l.webp",
+                "inside": "images/prime/pink_inside.webp"
+              }
+            },
+            {
+              "id": "gray",
+              "name": "Серая",
+              "image": "images/fabric/suede/gray.jpg",
+              "preview_image": "images/prime/gray_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/gray_outside_s.webp",
+                "outside_m": "images/prime/gray_outside_m.webp",
+                "outside_l": "images/prime/gray_outside_l.webp",
+                "inside": "images/prime/gray_inside.webp"
+              }
+            },
+            {
+              "id": "blue",
+              "name": "Синяя",
+              "image": "images/fabric/suede/blue.jpg",
+              "preview_image": "images/prime/blue_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/blue_outside_s.webp",
+                "outside_m": "images/prime/blue_outside_m.webp",
+                "outside_l": "images/prime/blue_outside_l.webp",
+                "inside": "images/prime/blue_inside.webp"
+              }
+            },
+            {
+              "id": "terracotta",
+              "name": "Терракотовая",
+              "image": "images/fabric/jeans/terrakota.jpg",
+              "preview_image": "images/prime/terracotta_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/terracotta_outside_s.webp",
+                "outside_m": "images/prime/terracotta_outside_m.webp",
+                "outside_l": "images/prime/terracotta_outside_l.webp",
+                "inside": "images/prime/terracotta_inside.webp"
+              }
+            },
+            {
+              "id": "khaki",
+              "name": "Хаки",
+              "image": "images/fabric/suede/khaki.jpg",
+              "preview_image": "images/prime/khaki_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/khaki_outside_s.webp",
+                "outside_m": "images/prime/khaki_outside_m.webp",
+                "outside_l": "images/prime/khaki_outside_l.webp",
+                "inside": "images/prime/khaki_inside.webp"
+              }
+            },
+            {
+              "id": "black",
+              "name": "Чёрная",
+              "image": "images/fabric/suede/black.jpg",
+              "preview_image": "images/prime/black_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/black_outside_s.webp",
+                "outside_m": "images/prime/black_outside_m.webp",
+                "outside_l": "images/prime/black_outside_l.webp",
+                "inside": "images/prime/black_inside.webp"
+              }
+            }
+          ]
+        },
+        {
+          "id": "napped_suede",
+          "name": "Ворсистая замша",
+          "bag_id": "prime_bag_napped_suede",
+          "handles": [
+            {
+              "id": "beige",
+              "name": "Бежевая",
+              "image": "images/fabric/suede/beige.jpg"
+            },
+            {
+              "id": "graphite",
+              "name": "Графит",
+              "image": "images/fabric/suede/graphite.jpg"
+            },
+            {
+              "id": "cappuccino",
+              "name": "Капучино",
+              "image": "images/fabric/suede/cappuccino.jpg"
+            },
+            {
+              "id": "brown",
+              "name": "Коричневая",
+              "image": "images/fabric/suede/brown.jpg"
+            },
+            {
+              "id": "red",
+              "name": "Красная",
+              "image": "images/style/standard/red.jpg"
+            },
+            {
+              "id": "lavender",
+              "name": "Лавандовая",
+              "image": "images/fabric/suede/lavender.jpg"
+            },
+            {
+              "id": "lemon",
+              "name": "Лимонная",
+              "image": "images/fabric/suede/lemon.jpg"
+            },
+            {
+              "id": "raspberry",
+              "name": "Малиновая",
+              "image": "images/fabric/suede/raspberry.jpg"
+            },
+            {
+              "id": "light_blue",
+              "name": "Небесно-голубая",
+              "image": "images/fabric/suede/light_blue.jpg"
+            },
+            {
+              "id": "ochre",
+              "name": "Охра",
+              "image": "images/prime/ochre_swatch.webp"
+            },
+            {
+              "id": "sand",
+              "name": "Песочная",
+              "image": "images/fabric/suede/sand.jpg"
+            },
+            {
+              "id": "powder",
+              "name": "Пудровая",
+              "image": "images/fabric/suede/powder.jpg"
+            },
+            {
+              "id": "pink",
+              "name": "Розовая",
+              "image": "images/fabric/suede/pink.jpg"
+            },
+            {
+              "id": "gray",
+              "name": "Серая",
+              "image": "images/fabric/suede/gray.jpg"
+            },
+            {
+              "id": "blue",
+              "name": "Синяя",
+              "image": "images/fabric/suede/blue.jpg"
+            },
+            {
+              "id": "terracotta",
+              "name": "Терракотовая",
+              "image": "images/fabric/jeans/terrakota.jpg"
+            },
+            {
+              "id": "khaki",
+              "name": "Хаки",
+              "image": "images/fabric/suede/khaki.jpg"
+            },
+            {
+              "id": "black",
+              "name": "Чёрная",
+              "image": "images/fabric/suede/black.jpg"
+            },
+            {
+              "id": "garnet",
+              "name": "Гранатовая",
+              "image": "images/prime/garnet_swatch.webp"
+            },
+            {
+              "id": "pearl",
+              "name": "Жемчужная",
+              "image": "images/prime/pearl_swatch.webp"
+            },
+            {
+              "id": "emerald",
+              "name": "Изумрудная",
+              "image": "images/prime/emerald_swatch.webp"
+            },
+            {
+              "id": "ash_brown",
+              "name": "Пепельно-коричневая",
+              "image": "images/prime/ash_brown_swatch.webp"
+            },
+            {
+              "id": "platinum",
+              "name": "Платиновая",
+              "image": "images/prime/platinum_swatch.webp"
+            },
+            {
+              "id": "pistachio",
+              "name": "Фисташковая",
+              "image": "images/fabric/suede/pistachio.jpg"
+            },
+            {
+              "id": "chocolate",
+              "name": "Шоколадная",
+              "image": "images/fabric/jeans/chocolate.jpg"
+            }
+          ],
+          "zones": [
+            {
+              "id": "outside_s",
+              "name": "Спереди",
+              "default": true,
+              "order": 1,
+              "frames": [
+                {
+                  "id": "outside_s",
+                  "max_lines": 1
+                },
+                {
+                  "id": "outside_m",
+                  "max_lines": 2
+                },
+                {
+                  "id": "outside_l",
+                  "max_lines": 3
+                }
+              ],
+              "limits": {
+                "normal": {
+                  "max_chars_per_line": 13,
+                  "max_lines": 3
+                },
+                "caps": {
+                  "max_chars_per_line": 9,
+                  "max_lines": 3
+                }
+              }
+            },
+            {
+              "id": "inside",
+              "name": "На обтачке",
+              "order": 2,
+              "limits": {
+                "normal": {
+                  "max_chars_per_line": 22,
+                  "max_lines": 5
+                },
+                "caps": {
+                  "max_chars_per_line": 15,
+                  "max_lines": 4
+                }
+              }
+            }
+          ],
+          "colors": [
+            {
+              "id": "garnet",
+              "name": "Гранатовая",
+              "image": "images/prime/garnet_swatch.webp",
+              "preview_image": "images/prime/garnet_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/garnet_outside_s.webp",
+                "outside_m": "images/prime/garnet_outside_m.webp",
+                "outside_l": "images/prime/garnet_outside_l.webp",
+                "inside": "images/prime/garnet_inside.webp"
+              }
+            },
+            {
+              "id": "pearl",
+              "name": "Жемчужная",
+              "image": "images/prime/pearl_swatch.webp",
+              "preview_image": "images/prime/pearl_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/pearl_outside_s.webp",
+                "outside_m": "images/prime/pearl_outside_m.webp",
+                "outside_l": "images/prime/pearl_outside_l.webp",
+                "inside": "images/prime/pearl_inside.webp"
+              }
+            },
+            {
+              "id": "emerald",
+              "name": "Изумрудная",
+              "image": "images/prime/emerald_swatch.webp",
+              "preview_image": "images/prime/emerald_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/emerald_outside_s.webp",
+                "outside_m": "images/prime/emerald_outside_m.webp",
+                "outside_l": "images/prime/emerald_outside_l.webp",
+                "inside": "images/prime/emerald_inside.webp"
+              }
+            },
+            {
+              "id": "ash_brown",
+              "name": "Пепельно-коричневая",
+              "image": "images/prime/ash_brown_swatch.webp",
+              "preview_image": "images/prime/ash_brown_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/ash_brown_outside_s.webp",
+                "outside_m": "images/prime/ash_brown_outside_m.webp",
+                "outside_l": "images/prime/ash_brown_outside_l.webp",
+                "inside": "images/prime/ash_brown_inside.webp"
+              }
+            },
+            {
+              "id": "platinum",
+              "name": "Платиновая",
+              "image": "images/prime/platinum_swatch.webp",
+              "preview_image": "images/prime/platinum_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/platinum_outside_s.webp",
+                "outside_m": "images/prime/platinum_outside_m.webp",
+                "outside_l": "images/prime/platinum_outside_l.webp",
+                "inside": "images/prime/platinum_inside.webp"
+              }
+            },
+            {
+              "id": "pistachio",
+              "name": "Фисташковая",
+              "image": "images/fabric/suede/pistachio.jpg",
+              "preview_image": "images/prime/pistachio_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/pistachio_outside_s.webp",
+                "outside_m": "images/prime/pistachio_outside_m.webp",
+                "outside_l": "images/prime/pistachio_outside_l.webp",
+                "inside": "images/prime/pistachio_inside.webp"
+              }
+            },
+            {
+              "id": "chocolate",
+              "name": "Шоколадная",
+              "image": "images/fabric/jeans/chocolate.jpg",
+              "preview_image": "images/prime/chocolate_preview.webp",
+              "previews": {
+                "outside_s": "images/prime/chocolate_outside_s.webp",
+                "outside_m": "images/prime/chocolate_outside_m.webp",
+                "outside_l": "images/prime/chocolate_outside_l.webp",
+                "inside": "images/prime/chocolate_inside.webp"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
